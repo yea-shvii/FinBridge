@@ -98,6 +98,6 @@ public class RegisterModel : PageModel
         await _signInManager.SignInAsync(
             user, isPersistent: false);
 
-        return RedirectToPage("/Account/Manage/Index");
+        return LocalRedirect(Url.Content("~/Home/Dashboard"));
     }
 }

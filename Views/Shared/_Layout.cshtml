@@ -1,51 +1,199 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+
+    var role = User.IsInRole("Admin") ? "Admin"
+        : User.IsInRole("Agent") ? "Agent"
+        : User.IsInRole("Customer") ? "Customer"
+        : "Member";
+
+    var portal = role switch
+    {
+        "Admin" => "Administration",
+        "Agent" => "Support Workspace",
+        "Customer" => "Personal Banking",
+        _ => "Account"
+    };
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+          content="FinBridge banking onboarding demonstration." />
+
     <title>@ViewData["Title"] - FinBridge</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/FinBridge.styles.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FinBridge</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
+
+    <div class="app-shell @(signedIn ? "with-sidebar" : "")">
+
+        @if (signedIn)
+        {
+            <aside class="sidebar">
+
+                <a class="brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="brand-symbol light">FB</span>
+                    FinBridge
+                </a>
+
+                <div class="portal-label">
+                    @portal
                 </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+                <div class="nav-heading">
+                    Workspace
+                </div>
+
+                <nav aria-label="Workspace navigation">
+
+                    @if (role != "Member")
+                    {
+                        <a class="sidebar-link @(currentAction == "Dashboard" ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Home"
+                           asp-action="Dashboard">
+                            Overview
+                        </a>
+                    }
+
+                    <a class="sidebar-link"
+                       asp-area="Identity"
+                       asp-page="/Account/Manage/Index">
+                        My Account
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-user">
+
+                    <small>Signed in as</small>
+
+                    <div class="fw-semibold">
+                        @User.Identity?.Name
+                    </div>
+
+                    <small>@role</small>
+
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="/"
+                          method="post">
+
+                        <button type="submit"
+                                class="logout-button">
+                            Sign out
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+        }
+
+        <div class="main-area">
+
+            @if (signedIn)
+            {
+                <header class="topbar">
+
+                    <span class="topbar-title">
+                        @portal / @ViewData["Title"]
+                    </span>
+
+                    <span class="role-label">
+                        @role
+                    </span>
+
+                </header>
+            }
+            else
+            {
+                <header class="public-header">
+
+                    <div class="container public-nav">
+
+                        <a class="brand"
+                           asp-area=""
+                           asp-controller="Home"
+                           asp-action="Index">
+
+                            <span class="brand-symbol">FB</span>
+                            FinBridge
+                        </a>
+
+                        <nav class="nav-actions"
+                             aria-label="Account navigation">
+
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login">
+                                Sign in
+                            </a>
+
+                            <a class="btn btn-primary"
+                               asp-area="Identity"
+                               asp-page="/Account/Register">
+                                Get started
+                            </a>
+
+                        </nav>
+
+                    </div>
+
+                </header>
+            }
+
+            <main class="page-content">
+                @RenderBody()
+            </main>
+
+            <footer class="public-footer">
+
+                &copy; @DateTime.UtcNow.Year FinBridge.
+
+                Educational banking demonstration.
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+                    Privacy
+                </a>
+
+            </footer>
+
+        </div>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - FinBridge - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

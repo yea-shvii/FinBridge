@@ -1,8 +1,199 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Banking made simpler";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container">
+
+    <section class="hero">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="eyebrow">
+                    A smarter banking experience
+                </span>
+
+                <h1>
+                    Your banking journey.
+                    <span style="color: var(--accent);">
+                        Simplified.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Apply for banking products, securely
+                    submit your documents and stay informed
+                    at every step of your application.
+                    All from one convenient platform.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <a class="btn btn-primary"
+                       asp-area="Identity"
+                       asp-page="/Account/Register">
+
+                        Create an account
+
+                    </a>
+
+                    <a class="btn btn-outline-primary"
+                       asp-area="Identity"
+                       asp-page="/Account/Login">
+
+                        Sign in
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="hero-panel">
+
+                    <h3>Getting started</h3>
+
+                    <p>
+                        A straightforward application journey.
+                    </p>
+
+                    <div class="hero-step">
+
+                        <span class="step-number">01</span>
+
+                        <div>
+                            <strong>Create your profile</strong>
+                            <br />
+                            <small>Register your account.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-step">
+
+                        <span class="step-number">02</span>
+
+                        <div>
+                            <strong>Choose a product</strong>
+                            <br />
+                            <small>Submit your application.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-step">
+
+                        <span class="step-number">03</span>
+
+                        <div>
+                            <strong>Upload documents</strong>
+                            <br />
+                            <small>Complete KYC requirements.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-step">
+
+                        <span class="step-number">04</span>
+
+                        <div>
+                            <strong>Track your progress</strong>
+                            <br />
+                            <small>Stay informed about decisions.</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="pb-5">
+
+        <div class="mb-4">
+
+            <span class="eyebrow">
+                The FinBridge experience
+            </span>
+
+            <h2>Everything you need, in one place.</h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">01</div>
+
+                    <h4>Simple onboarding</h4>
+
+                    <p>
+                        Create a profile and apply for banking
+                        products through a streamlined process.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">02</div>
+
+                    <h4>Transparent applications</h4>
+
+                    <p>
+                        Follow your application status and
+                        receive updates about important decisions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">03</div>
+
+                    <h4>Intelligent assistance</h4>
+
+                    <p>
+                        AI-assisted support designed to help
+                        agents respond efficiently to customer queries.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="demo-notice">
+
+            <strong>Demonstration environment:</strong>
+
+            FinBridge is an educational project.
+            No real banking transactions are performed.
+            Use fictional information and sample documents only.
+            Some described features are under development.
+
+        </div>
+
+    </section>
+
 </div>
