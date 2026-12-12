@@ -1,0 +1,104 @@
+@model IEnumerable<FinBridge.Models.BankingProduct>
+
+@{
+    ViewData["Title"] = "Banking Products";
+}
+
+<div class="mb-4">
+
+    <span class="eyebrow">Discover your options</span>
+
+    <h1>Banking Products</h1>
+
+    <p class="text-muted">
+        Explore our banking products and their
+        application requirements.
+    </p>
+
+</div>
+
+<div class="row g-4">
+
+    @foreach (var product in Model)
+    {
+        <div class="col-md-6 col-xl-4">
+
+            <div class="feature-card d-flex flex-column">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-start">
+
+                    <div class="feature-icon">
+
+                        @(product.Category == "Accounts"
+                            ? "SA"
+                            : product.Category == "Cards"
+                                ? "CC"
+                                : "PL")
+
+                    </div>
+
+                    <span class="role-label">
+                        @product.Category
+                    </span>
+
+                </div>
+
+                <h4>@product.Name</h4>
+
+                <p class="mb-4">
+                    @product.Description
+                </p>
+
+                <hr />
+
+                <h6 class="fw-semibold mb-3">
+                    Documents required
+                </h6>
+
+                <ul class="text-muted ps-3">
+
+                    <li>Identity proof</li>
+                    <li>Address proof</li>
+
+                    @if (product.RequiresIncomeProof)
+                    {
+                        <li>Income proof</li>
+                    }
+
+                </ul>
+
+                <div class="mt-auto pt-3">
+
+                    <button class="btn btn-outline-primary w-100"
+                            disabled>
+
+                        Applications coming soon
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No banking products are currently available.
+    </div>
+}
+
+<div class="demo-notice">
+
+    <strong>Demonstration products:</strong>
+
+    These products are simulated for educational purposes
+    and do not represent actual financial offerings.
+
+</div>

@@ -1,0 +1,173 @@
+@model FinBridge.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="mb-4">
+
+    <span class="eyebrow">Personal banking</span>
+
+    <h1>My Profile</h1>
+
+    <p class="text-muted">
+        Manage your personal and contact information.
+    </p>
+
+</div>
+
+@if (TempData["Success"] is string message)
+{
+    <div class="alert alert-success" role="status">
+        @message
+    </div>
+}
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="feature-card">
+
+            <h4 class="mb-4">Personal information</h4>
+
+            <form asp-action="Index" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Email address</label>
+
+                    <input class="form-control"
+                           value="@User.Identity?.Name"
+                           readonly />
+
+                    <small class="text-muted">
+                        Associated with your registered account.
+                    </small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="FullName"
+                           class="form-label"></label>
+
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Enter your full name" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="PhoneNumber"
+                               class="form-label"></label>
+
+                        <input asp-for="PhoneNumber"
+                               class="form-control"
+                               type="tel"
+                               placeholder="Enter phone number" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="City"
+                               class="form-label"></label>
+
+                        <input asp-for="City"
+                               class="form-control"
+                               placeholder="Enter city" />
+
+                        <span asp-validation-for="City"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Address"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Address"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter your address">
+                    </textarea>
+
+                    <span asp-validation-for="Address"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Save profile
+
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Dashboard"
+                   class="btn btn-outline-primary ms-2">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="feature-card h-auto">
+
+            <div class="feature-icon">01</div>
+
+            <h4>Why complete your profile?</h4>
+
+            <p>
+                Your profile provides the basic information
+                required for banking product applications.
+            </p>
+
+            <hr />
+
+            <p class="mb-2">
+                Complete your profile before submitting
+                a product application.
+            </p>
+
+            <div class="demo-notice">
+
+                Use fictional details only.
+                Do not enter real sensitive information.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

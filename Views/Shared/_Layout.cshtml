@@ -77,6 +77,27 @@
                         </a>
                     }
 
+                    @if (role == "Customer")
+{
+    <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : "")"
+       asp-area=""
+       asp-controller="Profile"
+       asp-action="Index">
+
+        My Profile
+
+    </a>
+
+    <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")"
+       asp-area=""
+       asp-controller="Products"
+       asp-action="Index">
+
+        Banking Products
+
+    </a>
+}
+
                     <a class="sidebar-link"
                        asp-area="Identity"
                        asp-page="/Account/Manage/Index">
