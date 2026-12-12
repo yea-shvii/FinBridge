@@ -1,0 +1,96 @@
+@model FinBridge.ViewModels.AdminApplicationDetailsViewModel
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "Review Application";
+    var application = Model.Application;
+}
+<div class="mb-4">
+    <a asp-action="Index" class="small">&larr; Back to application queue</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div><h1>@application.BankingProduct.Name</h1><p class="text-muted mb-0">Reference: @application.Reference</p></div>
+        <span class="role-label">@application.StatusLabel</span>
+    </div>
+</div>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="feature-card h-auto mb-4">
+            <h4 class="mb-3">Customer and application</h4>
+            <dl class="row mb-0 text-break">
+                <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@(Model.Profile?.FullName ?? "Not available")</dd>
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@application.Customer.Email</dd>
+                <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@(Model.Profile?.PhoneNumber)</dd>
+                <dt class="col-sm-4">City</dt><dd class="col-sm-8">@(Model.Profile?.City)</dd>
+                <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@(Model.Profile?.Address)</dd>
+                <dt class="col-sm-4">Purpose</dt><dd class="col-sm-8">@application.Purpose</dd>
+                <dt class="col-sm-4">Submitted (UTC)</dt><dd class="col-sm-8">@application.SubmittedAt.ToString("dd MMM yyyy, HH:mm")</dd>
+            </dl>
+            <small class="text-muted">Profile details reflect the customer's current saved profile.</small>
+        </div>
+        <div class="feature-card h-auto">
+            <h4 class="mb-3">KYC documents</h4>
+            <p class="small text-muted mb-3">Download and inspect synthetic documents. File validation is not identity verification or malware scanning.</p>
+            @foreach (var doc in Model.Documents)
+            {
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom py-3">
+                    <div><strong>@doc.DocumentType</strong><div class="small text-muted">@doc.FileName · @((doc.SizeBytes / 1024.0).ToString("0.0")) KB</div></div>
+                    <a asp-action="DownloadDocument" asp-route-id="@doc.Id" class="btn btn-outline-primary btn-sm">Download</a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="feature-card h-auto mb-4">
+            <h4 class="mb-3">Application decision</h4>
+            @if (application.Status == ApplicationStatus.Submitted)
+            {
+                <p class="mb-3">Start reviewing the application before recording a decision.</p>
+                <form asp-action="ChangeStatus" method="post">
+                    <input type="hidden" name="id" value="@application.Id" />
+                    <button type="submit" name="decision" value="review" class="btn btn-primary w-100">Start review</button>
+                </form>
+            }
+            else if (application.Status == ApplicationStatus.UnderReview)
+            {
+                <form asp-action="ChangeStatus" method="post">
+                    <input type="hidden" name="id" value="@application.Id" />
+                    <label for="remarks" class="form-label">Decision remarks (visible to customer)</label>
+                    <textarea id="remarks" name="remarks" maxlength="500" rows="4" required class="form-control mb-3" placeholder="Explain the decision clearly."></textarea>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" id="documentsReviewed" name="documentsReviewed" value="true" class="form-check-input" />
+                        <label for="documentsReviewed" class="form-check-label">I have reviewed all required documents (required for approval).</label>
+                    </div>
+                    <p class="small text-muted mb-3">A final decision cannot be changed in this demo and will notify the customer.</p>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="submit" name="decision" value="approve" class="btn btn-primary">Approve</button>
+                        <button type="submit" name="decision" value="reject" class="btn btn-outline-danger">Reject</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert @(application.Status == ApplicationStatus.Approved ? "alert-success" : "alert-danger") mb-0">Final decision: @application.StatusLabel. No further status changes are permitted.</div>
+            }
+        </div>
+        <div class="feature-card h-auto">
+            <h4 class="mb-4">Status history</h4>
+            @foreach (var entry in Model.History)
+            {
+                <div class="border-start border-2 ps-3 pb-3">
+                    <strong>@entry.StatusLabel</strong>
+                    <div class="small text-muted">@entry.ChangedAt.ToString("dd MMM yyyy, HH:mm") UTC</div>
+                    <div class="small text-muted text-break">Actor: @entry.ChangedByUser.Email</div>
+                    <p class="mb-0 text-break">@entry.Remarks</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="demo-notice">Simulated banking decisions only. Do not use this environment for real financial or identity information.</div>

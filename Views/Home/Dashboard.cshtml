@@ -1,254 +1,57 @@
 @{
     ViewData["Title"] = "Overview";
-
     var isAdmin = User.IsInRole("Admin");
     var isAgent = User.IsInRole("Agent");
 }
-
 @if (isAdmin)
 {
     <section class="welcome-panel">
-
         <div class="mb-2">ADMINISTRATION</div>
-
         <h1>Operations overview</h1>
-
-        <p>
-            Review banking applications, verify documents
-            and manage application decisions.
-        </p>
-
+        <p>Review banking applications, inspect documents and manage application decisions.</p>
     </section>
-
-    <h2 class="section-title">
-        Operations workspace
-    </h2>
-
+    <h2 class="section-title">Operations workspace</h2>
     <div class="row g-4">
-
-        <div class="col-md-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">01</div>
-                <h4>Applications</h4>
-                <p>Review customer product applications.</p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">02</div>
-                <h4>KYC verification</h4>
-                <p>Inspect submitted identity documents.</p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">03</div>
-                <h4>Application decisions</h4>
-                <p>Approve, reject and record decisions.</p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
+        <div class="col-md-4"><div class="feature-card">
+            <div class="feature-icon">01</div><h4>Applications</h4><p>Review customer product applications.</p>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-primary mt-3">Open application queue</a>
+        </div></div>
+        <div class="col-md-4"><div class="feature-card">
+            <div class="feature-icon">02</div><h4>KYC verification</h4><p>Inspect submitted sample identity documents.</p>
+            <a asp-controller="Admin" asp-action="Index" asp-route-status="Submitted" class="btn btn-outline-primary mt-3">Review submissions</a>
+        </div></div>
+        <div class="col-md-4"><div class="feature-card">
+            <div class="feature-icon">03</div><h4>Application decisions</h4><p>Approve, reject and record decisions.</p>
+            <a asp-controller="Admin" asp-action="Index" asp-route-status="UnderReview" class="btn btn-outline-primary mt-3">View pending decisions</a>
+        </div></div>
     </div>
 }
 else if (isAgent)
 {
     <section class="welcome-panel">
-
-        <div class="mb-2">SUPPORT WORKSPACE</div>
-
-        <h1>Customer support</h1>
-
-        <p>
-            Understand customer concerns and deliver
-            effective responses with AI-assisted support.
-        </p>
-
+        <div class="mb-2">SUPPORT WORKSPACE</div><h1>Customer support</h1>
+        <p>Understand customer concerns and deliver effective responses with AI-assisted support.</p>
     </section>
-
-    <h2 class="section-title">
-        Agent tools
-    </h2>
-
+    <h2 class="section-title">Agent tools</h2>
     <div class="row g-4">
-
-        <div class="col-md-6">
-
-            <div class="feature-card">
-                <div class="feature-icon">01</div>
-                <h4>Support tickets</h4>
-                <p>
-                    View and respond to customer issues.
-                </p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
-        <div class="col-md-6">
-
-            <div class="feature-card">
-                <div class="feature-icon">AI</div>
-                <h4>AI Assistant</h4>
-                <p>
-                    Summarize tickets, analyze sentiment,
-                    generate suggested responses and
-                    recommend next-best actions.
-                </p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
+        <div class="col-md-6"><div class="feature-card"><div class="feature-icon">01</div><h4>Support tickets</h4><p>View and respond to customer issues.</p><span class="module-status">Under development</span></div></div>
+        <div class="col-md-6"><div class="feature-card"><div class="feature-icon">AI</div><h4>AI Assistant</h4><p>Summarize tickets, analyze sentiment, generate suggested responses and recommend next-best actions.</p><span class="module-status">Under development</span></div></div>
     </div>
 }
 else
 {
     <section class="welcome-panel">
-
-        <div class="mb-2">PERSONAL BANKING</div>
-
-        <h1>Welcome to FinBridge</h1>
-
-        <p>
-            Manage your banking journey and applications
-            from one convenient workspace.
-        </p>
-
+        <div class="mb-2">PERSONAL BANKING</div><h1>Welcome to FinBridge</h1>
+        <p>Manage your banking journey and applications from one convenient workspace.</p>
     </section>
-
-    <h2 class="section-title">
-        Your banking services
-    </h2>
-
+    <h2 class="section-title">Your banking services</h2>
     <div class="row g-4">
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">01</div>
-                <h4>My Profile</h4>
-                <p>
-                    Manage your personal and contact information.
-                </p>
-                <a asp-controller="Profile"
-   asp-action="Index"
-   class="btn btn-outline-primary mt-3">
-    Manage profile
-</a>
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">02</div>
-                <h4>Banking Products</h4>
-                <p>
-                    Explore savings accounts, credit cards
-                    and personal loans.
-                </p>
-                <a asp-controller="Products"
-   asp-action="Index"
-   class="btn btn-outline-primary mt-3">
-    Explore products
-</a>
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">03</div>
-                <h4>My Applications</h4>
-                <p>
-                    Track the progress of submitted applications.
-                </p>
-                <a asp-area=""
-   asp-controller="Applications"
-   asp-action="Index"
-   class="btn btn-outline-primary mt-3">
-    Track applications
-</a>
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">04</div>
-                <h4>KYC Documents</h4>
-                <p>
-                    Submit and manage required documents.
-                </p>
-                <a asp-area=""
-   asp-controller="Applications"
-   asp-action="Index"
-   class="btn btn-outline-primary mt-3">
-    View submitted documents
-</a>
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">05</div>
-                <h4>Notifications</h4>
-                <p>
-                    Stay informed about application updates.
-                </p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-
-            <div class="feature-card">
-                <div class="feature-icon">06</div>
-                <h4>Help &amp; Support</h4>
-                <p>
-                    Raise queries and communicate with support.
-                </p>
-                <span class="module-status">
-                    Under development
-                </span>
-            </div>
-
-        </div>
-
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">01</div><h4>My Profile</h4><p>Manage your personal and contact information.</p><a asp-controller="Profile" asp-action="Index" class="btn btn-outline-primary mt-3">Manage profile</a></div></div>
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">02</div><h4>Banking Products</h4><p>Explore savings accounts, credit cards and personal loans.</p><a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary mt-3">Explore products</a></div></div>
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">03</div><h4>My Applications</h4><p>Track the progress of submitted applications.</p><a asp-controller="Applications" asp-action="Index" class="btn btn-outline-primary mt-3">Track applications</a></div></div>
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">04</div><h4>KYC Documents</h4><p>View documents associated with your applications.</p><a asp-controller="Applications" asp-action="Index" class="btn btn-outline-primary mt-3">View submitted documents</a></div></div>
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">05</div><h4>Notifications</h4><p>Stay informed about application updates.</p><a asp-controller="Notifications" asp-action="Index" class="btn btn-outline-primary mt-3">View notifications</a></div></div>
+        <div class="col-md-6 col-xl-4"><div class="feature-card"><div class="feature-icon">06</div><h4>Help &amp; Support</h4><p>Raise queries and communicate with support.</p><span class="module-status">Under development</span></div></div>
     </div>
 }
-
-<div class="demo-notice">
-    <strong>Demo workspace:</strong>
-    You are using a simulated banking environment.
-    Do not enter real financial or identity information.
-</div>
+<div class="demo-notice"><strong>Demo workspace:</strong> You are using a simulated banking environment. Do not enter real financial or identity information.</div>

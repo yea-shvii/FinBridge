@@ -1,0 +1,45 @@
+@model IEnumerable<FinBridge.Models.BankingApplication>
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "Application Queue";
+    var selected = (ApplicationStatus?)ViewBag.StatusFilter;
+}
+<div class="mb-4">
+    <span class="eyebrow">Operations workspace</span>
+    <h1>Application queue</h1>
+    <p class="text-muted">Review submitted applications and make recorded decisions.</p>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a asp-action="Index" class="btn @(selected == null ? "btn-primary" : "btn-outline-primary")">All</a>
+    @foreach (var status in Enum.GetValues<ApplicationStatus>())
+    {
+        <a asp-action="Index" asp-route-status="@status" class="btn @(selected == status ? "btn-primary" : "btn-outline-primary")">@(status == ApplicationStatus.UnderReview ? "Under review" : status.ToString())</a>
+    }
+</div>
+<div class="feature-card h-auto">
+    @if (!Model.Any())
+    {
+        <p class="text-muted mb-0">No applications match this filter.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Reference</th><th>Customer</th><th>Product</th><th>Submitted (UTC)</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Reference</td>
+                        <td class="text-break">@item.Customer.Email</td>
+                        <td>@item.BankingProduct.Name</td>
+                        <td>@item.SubmittedAt.ToString("dd MMM yyyy")</td>
+                        <td><span class="role-label">@item.StatusLabel</span></td>
+                        <td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Open</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

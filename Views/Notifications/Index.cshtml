@@ -1,0 +1,41 @@
+@model IEnumerable<FinBridge.Models.Notification>
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "Notifications";
+    var unread = Model.Count(n => n.ReadAt == null);
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div><span class="eyebrow">Personal banking</span><h1>Notifications</h1><p class="text-muted mb-0">Stay up to date with your application decisions.</p></div>
+    <span class="role-label">@unread unread</span>
+</div>
+@if (!Model.Any())
+{
+    <div class="feature-card h-auto text-center py-5"><h4>You're all caught up</h4><p>Application decisions will appear here.</p></div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <article class="feature-card h-auto mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <h4 class="mb-0">@item.Title</h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge @(item.Decision == ApplicationStatus.Approved ? "bg-success" : "bg-danger")">@item.Decision</span>
+                    @if (item.ReadAt == null) { <span class="role-label">New</span> }
+                </div>
+            </div>
+            <small class="text-muted">@item.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</small>
+            <p class="text-break my-3">@item.Message</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Applications" asp-action="Details" asp-route-id="@item.BankingApplicationId" class="btn btn-outline-primary btn-sm">View application</a>
+                @if (item.ReadAt == null)
+                {
+                    <form asp-action="MarkRead" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">Mark as read</button>
+                    </form>
+                }
+            </div>
+        </article>
+    }
+}
