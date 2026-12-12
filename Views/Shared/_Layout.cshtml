@@ -16,12 +16,16 @@
 
     var currentAction =
         ViewContext.RouteData.Values["action"]?.ToString();
+
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
 }
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="utf-8" />
 
     <meta name="viewport"
@@ -38,6 +42,7 @@
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
+
 </head>
 
 <body>
@@ -55,6 +60,7 @@
 
                     <span class="brand-symbol light">FB</span>
                     FinBridge
+
                 </a>
 
                 <div class="portal-label">
@@ -69,39 +75,52 @@
 
                     @if (role != "Member")
                     {
-                        <a class="sidebar-link @(currentAction == "Dashboard" ? "active" : "")"
+                        <a class="sidebar-link @(currentController == "Home" && currentAction == "Dashboard" ? "active" : "")"
                            asp-area=""
                            asp-controller="Home"
                            asp-action="Dashboard">
+
                             Overview
+
                         </a>
                     }
 
                     @if (role == "Customer")
-{
-    <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : "")"
-       asp-area=""
-       asp-controller="Profile"
-       asp-action="Index">
+                    {
+                        <a class="sidebar-link @(currentController == "Profile" ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Profile"
+                           asp-action="Index">
 
-        My Profile
+                            My Profile
 
-    </a>
+                        </a>
 
-    <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")"
-       asp-area=""
-       asp-controller="Products"
-       asp-action="Index">
+                        <a class="sidebar-link @(currentController == "Products" ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Products"
+                           asp-action="Index">
 
-        Banking Products
+                            Banking Products
 
-    </a>
-}
+                        </a>
+
+                        <a class="sidebar-link @(currentController == "Applications" ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Applications"
+                           asp-action="Index">
+
+                            My Applications
+
+                        </a>
+                    }
 
                     <a class="sidebar-link"
                        asp-area="Identity"
                        asp-page="/Account/Manage/Index">
+
                         My Account
+
                     </a>
 
                 </nav>
@@ -111,7 +130,9 @@
                     <small>Signed in as</small>
 
                     <div class="fw-semibold">
+
                         @User.Identity?.Name
+
                     </div>
 
                     <small>@role</small>
@@ -123,7 +144,9 @@
 
                         <button type="submit"
                                 class="logout-button">
+
                             Sign out
+
                         </button>
 
                     </form>
@@ -140,11 +163,15 @@
                 <header class="topbar">
 
                     <span class="topbar-title">
+
                         @portal / @ViewData["Title"]
+
                     </span>
 
                     <span class="role-label">
+
                         @role
+
                     </span>
 
                 </header>
@@ -162,6 +189,7 @@
 
                             <span class="brand-symbol">FB</span>
                             FinBridge
+
                         </a>
 
                         <nav class="nav-actions"
@@ -169,13 +197,17 @@
 
                             <a asp-area="Identity"
                                asp-page="/Account/Login">
+
                                 Sign in
+
                             </a>
 
                             <a class="btn btn-primary"
                                asp-area="Identity"
                                asp-page="/Account/Register">
+
                                 Get started
+
                             </a>
 
                         </nav>
@@ -186,7 +218,9 @@
             }
 
             <main class="page-content">
+
                 @RenderBody()
+
             </main>
 
             <footer class="public-footer">
@@ -198,7 +232,9 @@
                 <a asp-area=""
                    asp-controller="Home"
                    asp-action="Privacy">
+
                     Privacy
+
                 </a>
 
             </footer>
@@ -217,4 +253,5 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

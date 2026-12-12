@@ -1,0 +1,66 @@
+@model FinBridge.ViewModels.ApplicationDetailsViewModel
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "Application Details";
+    var application = Model.Application;
+    var steps = new[] { ApplicationStatus.Submitted, ApplicationStatus.UnderReview };
+}
+<div class="mb-4">
+    <a asp-action="Index" class="small">&larr; Back to my applications</a>
+    <h1 class="mt-3">@application.BankingProduct.Name</h1>
+    <p class="text-muted">Reference: @application.Reference</p>
+</div>
+@if (TempData["Success"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="feature-card h-auto mb-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-4">
+                <h4 class="mb-0">Application progress</h4>
+                <span class="role-label">@application.StatusLabel</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-4" aria-label="Application stages">
+                @foreach (var step in steps)
+                {
+                    var reached = Model.History.Any(h => h.Status == step);
+                    <span class="@(reached ? "role-label" : "border rounded-pill px-3 py-1 text-muted small")">
+                        @(reached ? "✓ " : "")@(step == ApplicationStatus.UnderReview ? "Under review" : step.ToString())
+                    </span>
+                }
+                <span class="@(application.Status == ApplicationStatus.Approved || application.Status == ApplicationStatus.Rejected ? "role-label" : "border rounded-pill px-3 py-1 text-muted small")">
+                    @(application.Status == ApplicationStatus.Approved || application.Status == ApplicationStatus.Rejected ? application.StatusLabel : "Decision pending")
+                </span>
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Submitted (UTC)</dt><dd class="col-sm-8">@application.SubmittedAt.ToString("dd MMM yyyy, HH:mm")</dd>
+                <dt class="col-sm-4">Purpose</dt><dd class="col-sm-8 text-break">@application.Purpose</dd>
+            </dl>
+        </div>
+        <div class="feature-card h-auto">
+            <h4 class="mb-3">Submitted documents</h4>
+            @foreach (var doc in Model.Documents)
+            {
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom py-3">
+                    <div><strong>@doc.DocumentType</strong><div class="small text-muted">@doc.FileName · @((doc.SizeBytes / 1024.0).ToString("0.0")) KB</div></div>
+                    <a asp-action="DownloadDocument" asp-route-id="@doc.Id" class="btn btn-outline-primary btn-sm">Download</a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="feature-card h-auto">
+            <h4 class="mb-4">Status history</h4>
+            @foreach (var entry in Model.History)
+            {
+                <div class="border-start border-2 ps-3 pb-4">
+                    <strong>@entry.StatusLabel</strong>
+                    <div class="small text-muted mb-1">@entry.ChangedAt.ToString("dd MMM yyyy, HH:mm") UTC</div>
+                    <p class="mb-0 text-break">@entry.Remarks</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="demo-notice">This is a simulated banking application. Upload only fictional documents.</div>

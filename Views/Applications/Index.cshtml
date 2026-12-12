@@ -1,0 +1,42 @@
+@model IEnumerable<FinBridge.Models.BankingApplication>
+@{
+    ViewData["Title"] = "My Applications";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Personal banking</span>
+        <h1>My Applications</h1>
+        <p class="text-muted mb-0">Track your banking applications and view submitted documents.</p>
+    </div>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">New application</a>
+</div>
+@if (!Model.Any())
+{
+    <div class="feature-card text-center h-auto py-5">
+        <h4>No applications yet</h4>
+        <p class="mb-3">Explore the product catalogue to get started.</p>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">Explore products</a>
+    </div>
+}
+else
+{
+    <div class="feature-card h-auto">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">Reference</th><th scope="col">Product</th><th scope="col">Submitted (UTC)</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Reference</td>
+                            <td>@item.BankingProduct.Name</td>
+                            <td>@item.SubmittedAt.ToString("dd MMM yyyy")</td>
+                            <td><span class="role-label">@item.StatusLabel</span></td>
+                            <td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">View application</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

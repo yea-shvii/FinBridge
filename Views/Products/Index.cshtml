@@ -71,12 +71,13 @@
 
                 <div class="mt-auto pt-3">
 
-                    <button class="btn btn-outline-primary w-100"
-                            disabled>
-
-                        Applications coming soon
-
-                    </button>
+                    <a asp-area=""
+   asp-controller="Applications"
+   asp-action="Apply"
+   asp-route-productId="@product.Id"
+   class="btn btn-primary w-100">
+    Apply now
+</a>
 
                 </div>
 

@@ -18,6 +18,15 @@ public class ApplicationDbContext : IdentityDbContext
     public DbSet<BankingProduct> BankingProducts
         => Set<BankingProduct>();
 
+        public DbSet<BankingApplication> BankingApplications
+    => Set<BankingApplication>();
+
+public DbSet<KycDocument> KycDocuments
+    => Set<KycDocument>();
+
+public DbSet<ApplicationHistory> ApplicationHistories
+    => Set<ApplicationHistory>();
+
     protected override void OnModelCreating(
         ModelBuilder builder)
     {
