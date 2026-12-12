@@ -44,6 +44,11 @@
                         <a class="sidebar-link @(currentController == "Products" ? "active" : "")" asp-area="" asp-controller="Products" asp-action="Index">Banking Products</a>
                         <a class="sidebar-link @(currentController == "Applications" ? "active" : "")" asp-area="" asp-controller="Applications" asp-action="Index">My Applications</a>
                         <a class="sidebar-link @(currentController == "Notifications" ? "active" : "")" asp-area="" asp-controller="Notifications" asp-action="Index">Notifications</a>
+                        <a class="sidebar-link @(currentController == "Support" ? "active" : "")" asp-area="" asp-controller="Support" asp-action="Index">Help &amp; Support</a>
+                    }
+                    @if (role == "Agent")
+                    {
+                        <a class="sidebar-link @(currentController == "Support" ? "active" : "")" asp-area="" asp-controller="Support" asp-action="Index">Ticket Queue</a>
                     }
                     @if (role == "Admin")
                     {

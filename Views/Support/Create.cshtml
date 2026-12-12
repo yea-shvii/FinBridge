@@ -1,0 +1,60 @@
+@model FinBridge.ViewModels.CreateTicketViewModel
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "New support ticket";
+}
+<div class="mb-4">
+    <span class="eyebrow">Help &amp; Support</span>
+    <h1>How can we help?</h1>
+    <p class="text-muted">Tell our support team about your issue.</p>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="feature-card">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label"></label>
+                    <input asp-for="Subject" class="form-control" maxlength="100" placeholder="Briefly describe your issue" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Category" class="form-label"></label>
+                    <select asp-for="Category" class="form-select">
+                        <option value="">Select a category</option>
+                        @foreach (var category in SupportCategories.All)
+                        {
+                            <option value="@category">@category</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="BankingApplicationId" class="form-label"></label>
+                    <select asp-for="BankingApplicationId" asp-items="Model.Applications" class="form-select">
+                        <option value="">No related application</option>
+                    </select>
+                    <span asp-validation-for="BankingApplicationId" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="6" maxlength="2000" placeholder="Explain what happened and how we can help."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <button class="btn btn-primary" type="submit">Submit ticket</button>
+                <a asp-action="Index" class="btn btn-outline-primary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="feature-card h-auto">
+            <div class="feature-icon">?</div>
+            <h4>Before you submit</h4>
+            <p>Choose the most relevant category and link your application if the issue concerns a submitted product.</p>
+            <div class="demo-notice">Use fictional details only. Never include passwords, OTPs, identity numbers or financial account information.</div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

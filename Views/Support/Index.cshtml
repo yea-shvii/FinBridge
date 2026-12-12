@@ -1,0 +1,69 @@
+@model IEnumerable<FinBridge.Models.SupportTicket>
+@using FinBridge.Models
+@{
+    var isAgent = User.IsInRole("Agent");
+    ViewData["Title"] = isAgent ? "Ticket Queue" : "Help & Support";
+    string? filter = ViewBag.StatusFilter;
+    int page = ViewBag.Page;
+    bool hasNext = ViewBag.HasNext;
+}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <span class="eyebrow">@(isAgent ? "Support workspace" : "Personal banking")</span>
+        <h1>@(isAgent ? "Customer support queue" : "My support tickets")</h1>
+        <p class="text-muted mb-0">@(isAgent ? "Review customer issues and respond to open conversations." : "Raise issues and follow your conversations with our support team.")</p>
+    </div>
+    @if (!isAgent)
+    {
+        <a asp-action="Create" class="btn btn-primary">New support ticket</a>
+    }
+</div>
+<div class="feature-card">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+        <a asp-action="Index" class="btn @(filter == null ? "btn-primary" : "btn-outline-primary")">All tickets</a>
+        <a asp-action="Index" asp-route-status="Open" class="btn @(filter == "Open" ? "btn-primary" : "btn-outline-primary")">Open</a>
+        <a asp-action="Index" asp-route-status="Resolved" class="btn @(filter == "Resolved" ? "btn-primary" : "btn-outline-primary")">Resolved</a>
+        <small class="text-muted ms-auto">@ViewBag.Total tickets</small>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>No tickets to display</h4>
+            <p class="text-muted">@(isAgent ? "New customer tickets will appear here." : "Your support conversations will appear here.")</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th scope="col">Ticket</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Updated (UTC)</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+                <tbody>
+                @foreach (var ticket in Model)
+                {
+                    <tr>
+                        <td><strong>@ticket.Subject</strong><br /><small class="text-muted">@ticket.Reference</small></td>
+                        <td>@ticket.Category</td>
+                        <td><span class="badge @(ticket.Status == TicketStatus.Open ? "bg-warning text-dark" : "bg-success")">@ticket.Status</span></td>
+                        <td>@ticket.UpdatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td><a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-outline-primary btn-sm">View ticket</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if (page > 1 || hasNext)
+    {
+        <div class="d-flex align-items-center gap-2 mt-3">
+            @if (page > 1)
+            {
+                <a asp-action="Index" asp-route-status="@filter" asp-route-pageNumber="@(page - 1)" class="btn btn-outline-primary btn-sm">Previous</a>
+            }
+            <span class="text-muted">Page @(page)</span>
+            @if (hasNext)
+            {
+                <a asp-action="Index" asp-route-status="@filter" asp-route-pageNumber="@(page + 1)" class="btn btn-outline-primary btn-sm">Next</a>
+            }
+        </div>
+    }
+</div>

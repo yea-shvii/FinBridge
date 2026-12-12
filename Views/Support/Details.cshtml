@@ -1,0 +1,106 @@
+@model FinBridge.ViewModels.TicketDetailsViewModel
+@using FinBridge.Models
+@{
+    ViewData["Title"] = "Ticket details";
+    var ticket = Model.Ticket;
+    var linked = ticket.BankingApplication;
+    var isOpen = ticket.Status == TicketStatus.Open;
+}
+<div class="mb-4">
+    <a asp-action="Index" class="text-muted">&larr; Back to tickets</a>
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mt-3">
+        <div>
+            <span class="eyebrow">@ticket.Reference / @ticket.Category</span>
+            <h1 style="overflow-wrap:anywhere">@ticket.Subject</h1>
+            <p class="text-muted mb-0">Created @ticket.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</p>
+        </div>
+        <span class="badge @(isOpen ? "bg-warning text-dark" : "bg-success") fs-6">@ticket.Status</span>
+    </div>
+</div>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="feature-card h-auto">
+            <h4 class="mb-4">Conversation</h4>
+            <div class="d-flex flex-column gap-3 mb-4">
+                @foreach (var message in Model.Messages)
+                {
+                    <article class="p-3 rounded-3 border @(message.IsAgent ? "ms-lg-4" : "me-lg-4")" style="background:@(message.IsAgent ? "#E5F3F0" : "#F5F7FA")">
+                        <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                            <strong>@(message.IsAgent ? "Support agent" : "Customer")</strong>
+                            <small class="text-muted">@message.CreatedAt.ToString("dd MMM, HH:mm") UTC</small>
+                        </div>
+                        <div style="white-space:pre-wrap;overflow-wrap:anywhere">@message.Body</div>
+                    </article>
+                }
+            </div>
+            @if (isOpen)
+            {
+                <form asp-action="Reply" asp-route-id="@ticket.Id" method="post">
+                    <label for="reply-body" class="form-label">@(Model.IsAgent ? "Reply to customer" : "Add a reply")</label>
+                    <textarea id="reply-body" name="body" class="form-control mb-3" rows="5" maxlength="2000" required placeholder="Write your message..."></textarea>
+                    <button type="submit" class="btn btn-primary">Send response</button>
+                </form>
+                @if (Model.IsAgent)
+                {
+                    <hr />
+                    <form asp-action="Resolve" asp-route-id="@ticket.Id" method="post">
+                        <p class="text-muted mb-2">Resolve only after responding to the customer. Resolved conversations become read-only.</p>
+                        <button type="submit" class="btn btn-outline-primary">Mark as resolved</button>
+                    </form>
+                }
+            }
+            else
+            {
+                <div class="alert alert-success mb-0">This ticket is resolved. The conversation remains available for reference.</div>
+                @if (!Model.IsAgent)
+                {
+                    <a asp-action="Create" asp-route-applicationId="@ticket.BankingApplicationId" class="btn btn-outline-primary mt-3">Create a new ticket</a>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-lg-4 d-flex flex-column gap-4">
+        <div class="feature-card h-auto">
+            <h4>Application context</h4>
+            @if (linked != null)
+            {
+                <dl class="mb-0 mt-3">
+                    <dt class="text-muted small">Reference</dt><dd>@linked.Reference</dd>
+                    <dt class="text-muted small">Product</dt><dd>@linked.BankingProduct.Name</dd>
+                    <dt class="text-muted small">Current status</dt><dd><strong>@linked.StatusLabel</strong></dd>
+                    <dt class="text-muted small">Last updated (UTC)</dt><dd>@linked.UpdatedAt.ToString("dd MMM yyyy, HH:mm")</dd>
+                </dl>
+                @if (!Model.IsAgent)
+                {
+                    <a asp-controller="Applications" asp-action="Details" asp-route-id="@linked.Id" class="btn btn-outline-primary w-100 mt-2">View application</a>
+                }
+                else
+                {
+                    <small class="text-muted">Read-only application context. KYC documents and decisions are restricted to operations staff.</small>
+                }
+            }
+            else
+            {
+                <p class="mt-3">No banking application is linked to this ticket.</p>
+            }
+        </div>
+        @if (Model.IsAgent)
+        {
+            <div class="feature-card h-auto" id="ai-assistant-panel">
+                <div class="feature-icon">AI</div>
+                <h4>AI Assistant</h4>
+                <p>Coming in Phase 9: ticket summary, sentiment, suggested reply and next-best actions.</p>
+                <div class="demo-notice">AI suggestions will require agent review. Manual replies are available now.</div>
+            </div>
+        }
+        <div class="demo-notice mt-0">Use fictional information only. Never include real credentials or identity documents in a ticket.</div>
+    </div>
+</div>

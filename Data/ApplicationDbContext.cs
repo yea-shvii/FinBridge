@@ -13,6 +13,8 @@ public class ApplicationDbContext : IdentityDbContext
     public DbSet<KycDocument> KycDocuments => Set<KycDocument>();
     public DbSet<ApplicationHistory> ApplicationHistories => Set<ApplicationHistory>();
     public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<SupportTicket> SupportTickets => Set<SupportTicket>();
+    public DbSet<TicketMessage> TicketMessages => Set<TicketMessage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -21,6 +23,16 @@ public class ApplicationDbContext : IdentityDbContext
         builder.Entity<BankingApplication>().Property(a => a.Status).IsConcurrencyToken();
         builder.Entity<Notification>().HasIndex(n => n.BankingApplicationId).IsUnique();
         builder.Entity<Notification>().HasIndex(n => new { n.UserId, n.CreatedAt });
+        builder.Entity<SupportTicket>().Property(t => t.Version).IsConcurrencyToken();
+        builder.Entity<SupportTicket>().HasIndex(t => new { t.CustomerId, t.UpdatedAt });
+        builder.Entity<SupportTicket>().HasIndex(t => new { t.Status, t.UpdatedAt });
+        builder.Entity<SupportTicket>().HasOne(t => t.Customer).WithMany()
+            .HasForeignKey(t => t.CustomerId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<SupportTicket>().HasOne(t => t.BankingApplication).WithMany()
+            .HasForeignKey(t => t.BankingApplicationId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<TicketMessage>().HasOne(m => m.Sender).WithMany()
+            .HasForeignKey(m => m.SenderId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<TicketMessage>().HasIndex(m => new { m.SupportTicketId, m.CreatedAt });
         builder.Entity<BankingProduct>().HasData(
             new BankingProduct
             {
