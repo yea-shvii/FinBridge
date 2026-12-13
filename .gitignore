@@ -488,3 +488,39 @@ $RECYCLE.BIN/
 .env.*
 !.env.example
 appsettings.Local.json
+
+# Build artifacts
+bin/
+obj/
+publish/
+artifacts/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets and credentials
+.env
+.env.*
+secrets.json
+appsettings.Local.json
+appsettings.Production.json
+*.pem
+*.key
+*.pfx
+
+# IDE files
+.vs/
+.vscode/
+
+# Deployment archives
+*.zip
+
+# Logs
+*.log
+logs/
