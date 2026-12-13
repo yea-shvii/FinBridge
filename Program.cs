@@ -33,6 +33,12 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddHttpClient<FinBridge.Services.AiAssistantService>(
+    client =>
+    {
+        client.Timeout = TimeSpan.FromSeconds(45);
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

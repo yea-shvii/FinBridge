@@ -35,7 +35,7 @@ else if (isAgent)
     <h2 class="section-title">Agent tools</h2>
     <div class="row g-4">
         <div class="col-md-6"><div class="feature-card"><div class="feature-icon">01</div><h4>Support tickets</h4><p>View and respond to customer issues.</p><a asp-controller="Support" asp-action="Index" class="btn btn-outline-primary mt-3">Open ticket queue</a></div></div>
-        <div class="col-md-6"><div class="feature-card"><div class="feature-icon">AI</div><h4>AI Assistant</h4><p>Summarize tickets, analyze sentiment, generate suggested responses and recommend next-best actions.</p><span class="module-status">Under development</span></div></div>
+        <div class="col-md-6"><div class="feature-card"><div class="feature-icon">AI</div><h4>AI Assistant</h4><p>Summarize tickets, analyze sentiment, generate suggested responses and recommend next-best actions.</p><a asp-controller="Support" asp-action="Index" asp-route-status="Open" class="btn btn-outline-primary mt-3">Analyze an open ticket</a></div></div>
     </div>
 }
 else

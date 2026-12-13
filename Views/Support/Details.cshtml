@@ -97,10 +97,44 @@
             <div class="feature-card h-auto" id="ai-assistant-panel">
                 <div class="feature-icon">AI</div>
                 <h4>AI Assistant</h4>
-                <p>Coming in Phase 9: ticket summary, sentiment, suggested reply and next-best actions.</p>
-                <div class="demo-notice">AI suggestions will require agent review. Manual replies are available now.</div>
+                @if (isOpen)
+                {
+                    <p class="mb-3">Generate a summary, sentiment assessment, suggested reply and recommended next steps.</p>
+                    <form id="ai-analysis-form" asp-controller="AiAssistant" asp-action="Analyze" asp-route-id="@ticket.Id" method="post">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="ai-synthetic" name="syntheticConfirmed" value="true" required />
+                            <label class="form-check-label small" for="ai-synthetic">I confirm that the ticket contains only fictional data and may be sent to the external AI service.</label>
+                        </div>
+                        <button type="submit" id="ai-analyze" class="btn btn-primary w-100">Analyze ticket</button>
+                    </form>
+                    <div id="ai-status" class="small mt-3" role="status" aria-live="polite"></div>
+                    <div id="ai-results" hidden>
+                        <hr />
+                        <h6>Ticket summary</h6>
+                        <p id="ai-summary" class="mb-3" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+                        <h6>Customer sentiment</h6>
+                        <span id="ai-sentiment" class="badge mb-2"></span>
+                        <p id="ai-reason" class="small mb-3"></p>
+                        <h6>Next-best actions</h6>
+                        <ul id="ai-actions" class="small ps-3"></ul>
+                        <h6>Suggested response</h6>
+                        <label for="ai-draft" class="small text-muted">Review and edit before using.</label>
+                        <textarea id="ai-draft" class="form-control mb-3" rows="7" maxlength="2000"></textarea>
+                        <button type="button" id="ai-use" class="btn btn-outline-primary w-100">Use suggested response</button>
+                        <p id="ai-meta" class="small text-muted mt-3"></p>
+                    </div>
+                    <div class="demo-notice">AI may make mistakes. Verify all suggestions against the current application status. Nothing is sent automatically.</div>
+                }
+                else
+                {
+                    <p>AI drafting is available only for open tickets.</p>
+                }
             </div>
         }
         <div class="demo-notice mt-0">Use fictional information only. Never include real credentials or identity documents in a ticket.</div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/ai-assistant.js" asp-append-version="true"></script>
+}
