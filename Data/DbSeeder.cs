@@ -32,8 +32,10 @@ public static class DbSeeder
             }
         }
 
-        // Local demonstration accounts only.
-        if (environment.IsDevelopment())
+        // Allow staff seeding in development or explicitly
+        // enabled demonstration environments.
+        if (environment.IsDevelopment() ||
+            configuration.GetValue<bool>("Demo:Enabled"))
         {
             await CreateUserAsync(
                 userManager,
