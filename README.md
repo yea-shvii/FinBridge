@@ -286,7 +286,7 @@ The following scenarios form the functional acceptance checklist:
 
 The demo uses fictional customer records. No benchmark accuracy, performance or security audit results are claimed in this README.
 
-**Live demonstration URL and recorded video:** Shared separately with the assessment submission.
+**Live demonstration URL and recorded video:** https://drive.google.com/file/d/1RTvHhpIDOw0wIz5p1BVSsvNfJfHDBTGy/view?usp=sharing.
 
 ## Scope and future improvements
 
